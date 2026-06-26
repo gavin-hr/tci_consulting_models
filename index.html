@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>大江生醫顧問建議｜管理顧問模型應用作戰圖</title>
+  <meta name="description" content="以《管理顧問基礎養成術》模型為基礎，結合大江生醫年報、永續報告與公開資料，形成顧問式建議。" />
+  <style>
+    :root{
+      --bg:#f7f4ef;
+      --ink:#181412;
+      --muted:#6f6760;
+      --red:#e63935;
+      --dark:#231f20;
+      --gold:#b49a61;
+      --line:#e7ddd2;
+      --card:#fffaf4;
+      --white:#ffffff;
+      --green:#39765b;
+      --blue:#304e7a;
+      --shadow:0 18px 55px rgba(35,31,32,.12);
+      --radius:24px;
+      --radius-sm:16px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(230,57,53,.12), transparent 34rem),
+        radial-gradient(circle at 80% 10%, rgba(180,154,97,.15), transparent 30rem),
+        linear-gradient(180deg,#fbf8f3 0%, var(--bg) 100%);
+      color:var(--ink);
+      line-height:1.65;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
+    .hero{
+      min-height:92vh;
+      display:grid;
+      align-items:center;
+      padding:64px 0 36px;
+      position:relative;
+      overflow:hidden;
+    }
+    .spark{
+      position:absolute;
+      width:260px;height:260px;
+      right:4vw;top:9vh;
+      opacity:.12;
+      transform:rotate(45deg);
+      border:18px solid var(--red);
+      border-radius:50% 0 50% 0;
+      pointer-events:none;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap:40px;
+      align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      border:1px solid rgba(230,57,53,.22);
+      background:rgba(255,255,255,.62);
+      color:var(--red);
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:.04em;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
+    h1{
+      font-size:clamp(38px,7vw,78px);
+      line-height:1.05;
+      letter-spacing:-.055em;
+      margin:24px 0 20px;
+    }
+    h1 span{color:var(--red)}
+    .lead{
+      font-size:clamp(18px,2.2vw,25px);
+      color:#3b3430;
+      max-width:780px;
+      margin:0 0 26px;
+    }
+    .thesis{
+      background:var(--dark);
+      color:#fff;
+      padding:24px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .thesis:after{
+      content:"";
+      position:absolute;right:-56px;bottom:-56px;width:150px;height:150px;
+      border:18px solid var(--red);border-radius:50%;opacity:.35;
+    }
+    .thesis .label{color:#f2b4b1;font-weight:800;font-size:14px;margin-bottom:6px}
+    .thesis p{font-size:21px;line-height:1.55;margin:0;font-weight:750}
+    .hero-card{
+      background:rgba(255,250,244,.88);
+      border:1px solid rgba(35,31,32,.08);
+      border-radius:32px;
+      padding:26px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .metric{
+      display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;
+    }
+    .metric div{
+      padding:18px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+    }
+    .metric b{display:block;font-size:30px;line-height:1;color:var(--red);letter-spacing:-.03em}
+    .metric small{display:block;color:var(--muted);margin-top:8px;font-weight:700}
+    .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .pill{padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:750;color:#443b35}
+    nav.sticky{
+      position:sticky;top:0;z-index:20;
+      background:rgba(247,244,239,.86);
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      backdrop-filter:blur(14px);
+    }
+    .nav-inner{display:flex;gap:8px;overflow:auto;padding:10px 22px;max-width:var(--max);margin:0 auto}
+    .nav-inner a{
+      white-space:nowrap;text-decoration:none;
+      padding:9px 14px;border-radius:999px;
+      color:#3d3631;font-weight:800;font-size:14px;
+    }
+    .nav-inner a:hover,.nav-inner a.active{background:var(--dark);color:#fff}
+    section{padding:78px 0;border-bottom:1px solid rgba(35,31,32,.08)}
+    .section-title{display:grid;grid-template-columns:.62fr 1.38fr;gap:34px;align-items:end;margin-bottom:28px}
+    .kicker{color:var(--red);font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+    h2{font-size:clamp(30px,4.3vw,54px);letter-spacing:-.045em;line-height:1.12;margin:8px 0 0}
+    .section-title p{color:var(--muted);font-size:18px;margin:0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .card{
+      background:var(--card);
+      border:1px solid rgba(35,31,32,.08);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:0 10px 35px rgba(35,31,32,.06);
+    }
+    .card h3{font-size:23px;line-height:1.25;margin:0 0 12px;letter-spacing:-.025em}
+    .card p{margin:0;color:#514941}
+    .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(230,57,53,.09);color:#b92421;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:850;margin-bottom:14px}
+    .tag.blue{background:rgba(48,78,122,.1);color:var(--blue)}
+    .tag.green{background:rgba(57,118,91,.1);color:var(--green)}
+    .tag.gold{background:rgba(180,154,97,.16);color:#7a6531}
+    .model-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 22px}
+    .tab-btn{
+      border:none;background:#fff;color:#3f3832;
+      border:1px solid var(--line);border-radius:999px;
+      padding:10px 14px;font-weight:850;cursor:pointer;
+      transition:.18s ease;
+      font-size:14px;
+    }
+    .tab-btn:hover,.tab-btn.active{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-1px)}
+    .tab-panel{display:none;animation:fade .22s ease}
+    .tab-panel.active{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+    .model-card{display:grid;grid-template-columns:.72fr 1.28fr;gap:18px;align-items:stretch}
+    .model-left{background:var(--dark);color:#fff;border-radius:var(--radius);padding:26px;position:relative;overflow:hidden;min-height:300px}
+    .model-left:before{content:"";position:absolute;right:-44px;top:-44px;width:130px;height:130px;border:18px solid var(--red);border-radius:50%;opacity:.35}
+    .model-left h3{font-size:36px;line-height:1.05;margin:0 0 14px;letter-spacing:-.04em}
+    .model-left p{color:#e8dfd8;margin:0}
+    .model-right{display:grid;gap:14px}
+    .mini{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+    .mini b{display:block;margin-bottom:4px;color:var(--red)}
+    .mini p{margin:0;color:#514941}
+    .matrix{display:grid;grid-template-columns:80px repeat(2,1fr);grid-template-rows:60px repeat(2,210px);gap:10px;margin-top:18px}
+    .axis{display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:900;color:var(--muted)}
+    .axis.y{writing-mode:vertical-rl;transform:rotate(180deg)}
+    .quad{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;position:relative;overflow:hidden}
+    .quad strong{display:block;font-size:19px;margin-bottom:8px}
+    .quad ul{margin:0;padding-left:18px;color:#554d46}
+    .quad.hot{border-color:rgba(230,57,53,.45);box-shadow:0 12px 35px rgba(230,57,53,.11)}
+    .quad.hot:after{content:"優先加碼";position:absolute;right:14px;top:14px;background:var(--red);color:#fff;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:900}
+    .quote{
+      font-size:28px;line-height:1.45;letter-spacing:-.02em;
+      background:linear-gradient(135deg,var(--dark),#3a3331);
+      color:#fff;border-radius:32px;padding:34px;box-shadow:var(--shadow);
+    }
+    .quote b{color:#ffb8b5}
+    .roadmap{display:grid;gap:14px}
+    .phase{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+    .phase-time{font-weight:950;color:var(--red);font-size:20px;letter-spacing:-.02em}
+    .phase h3{margin:0 0 8px;font-size:22px}
+    .phase p{margin:0;color:#514941}
+    .accordion{display:grid;gap:12px}
+    details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+    summary{cursor:pointer;font-weight:900;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"＋";color:var(--red);font-weight:900}
+    details[open] summary:after{content:"－"}
+    details p{color:#514941;margin:12px 0 0}
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+    th,td{padding:15px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+    th{background:#2a2524;color:#fff;font-size:14px;letter-spacing:.04em}
+    tr:last-child td{border-bottom:none}
+    td:first-child{font-weight:900;color:#2a2524;width:22%}
+    .source-list{display:grid;gap:10px}
+    .source{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+    .source b{display:block;margin-bottom:3px}
+    .source a{color:#9d1f1c;word-break:break-all}
+    .footer{padding:36px 0;color:var(--muted);font-size:14px}
+    .floating-btns{position:fixed;right:18px;bottom:18px;display:grid;gap:10px;z-index:30}
+    .float-btn{border:none;border-radius:999px;background:var(--dark);color:#fff;padding:12px 15px;font-weight:900;box-shadow:var(--shadow);cursor:pointer}
+    .float-btn.print{background:var(--red)}
+    .note{font-size:14px;color:var(--muted);margin-top:12px}
+    @media (max-width:900px){
+      .hero-grid,.section-title,.model-card,.grid-2,.grid-3{grid-template-columns:1fr}
+      .hero{padding-top:42px;min-height:auto}
+      .metric{grid-template-columns:1fr 1fr}
+      .matrix{grid-template-columns:50px repeat(2,1fr);grid-template-rows:52px repeat(2,minmax(250px,auto))}
+      .phase{grid-template-columns:1fr}
+    }
+    @media (max-width:620px){
+      .wrap{padding:0 16px}
+      section{padding:54px 0}
+      .metric{grid-template-columns:1fr}
+      .matrix{display:block}
+      .axis{display:none}
+      .quad{margin-bottom:12px}
+      .hero-card,.card,.quote{border-radius:22px;padding:20px}
+      table,thead,tbody,tr,th,td{display:block}
+      th{display:none}
+      td{width:100%!important;border-bottom:none;padding:10px 14px}
+      tr{border-bottom:1px solid var(--line);padding:8px 0;display:block}
+    }
+    @media print{
+      body{background:#fff;color:#000}
+      nav.sticky,.floating-btns{display:none}
+      section{page-break-inside:avoid;padding:38px 0}
+      .hero{min-height:auto;padding:30px 0}
+      .card,.hero-card,.thesis,.quote,.model-left{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="spark" aria-hidden="true"></div>
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> 顧問模型應用作戰圖｜TCI 大江生醫</div>
+        <h1>從模型到落地：<br><span>AI 賦能全球高價值產品</span></h1>
+        <p class="lead">以《管理顧問基礎養成術》的策略、調研、商業模式、文化與變革工具，結合大江生醫年報、永續報告與公開資料，形成一套給董事長／高階經營團隊可討論的顧問建議。</p>
+        <div class="thesis">
+          <div class="label">核心判斷</div>
+          <p>大江生醫目前不是「缺策略」，而是進入「策略很多、需要被系統化落地」的階段。</p>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="tag">現況摘要</div>
+        <h3 style="font-size:28px;line-height:1.25;margin:0 0 8px;letter-spacing:-.03em">營收結構調整，獲利體質改善；下一步是把技術、AI、全球交付與人才整合成作戰系統。</h3>
+        <p style="color:var(--muted);margin:0">以下數據以附件年報、永續報告與公開資訊整理。股東會影片僅作背景參考，未將無逐字稿內容作為主要證據。</p>
+        <div class="metric">
+          <div><b>69.89 億</b><small>2025 合併營收，年減 3.47%</small></div>
+          <div><b>+12.55%</b><small>2025 營業淨利成長</small></div>
+          <div><b>44.08%</b><small>2025 毛利率</small></div>
+          <div><b>2030</b><small>RE100、SBTi 重要節點</small></div>
+        </div>
+        <div class="pill-row">
+          <span class="pill">CDMO+</span><span class="pill">doubleNUTRI® ZerO₂™</span><span class="pill">City Factory</span><span class="pill">Longevity Economy</span><span class="pill">AI 中台</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="sticky" aria-label="章節導覽">
+    <div class="nav-inner">
+      <a href="#diagnosis">診斷</a>
+      <a href="#models">模型選擇</a>
+      <a href="#portfolio">投資組合</a>
+      <a href="#recommendations">顧問建議</a>
+      <a href="#hr">人資切入</a>
+      <a href="#roadmap">落地路線</a>
+      <a href="#sources">來源</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="diagnosis">
+      <div class="wrap">
+        <div class="section-title">
+          <div><div class="kicker">01 / Diagnosis</div><h2>顧問診斷</h2></div>
+          <p>大江的關鍵問題不是「要不要轉型」，而是多條轉型線如何被放進同一套管理節奏：產品組合、全球市場、AI、City Factory、ESG 與人才密度。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="tag">財務訊號</div>
+            <h3>營收小幅下滑，但獲利改善</h3>
+            <p>2025 合併營收較前期下降，但營業淨利與本期淨利成長。這通常代表公司正在優化產品與客戶結構，而非單純經營衰退。</p>
+          </article>
+          <article class="card">
+            <div class="tag blue">策略訊號</div>
+            <h3>AI 不應只是效率工具</h3>
+            <p>公司已提出 AI 應用於銷售預測、供應鏈、研發設計與數據中台。下一階段應把 AI 變成全球銷售與產品商業化引擎。</p>
+          </article>
+          <article class="card">
+            <div class="tag green">組織訊號</div>
+            <h3>全球化需要新型組織能力</h3>
+            <p>City Factory、大型國際客戶、高價值產品、永續供應鏈，將同時拉高跨國協作、法規、製造與人才配置的複雜度。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="models">
+      <div class="wrap">
+        <div class="section-title">
+          <div><div class="kicker">02 / Consulting Toolbox</div><h2>我會選用的模型</h2></div>
+          <p>不採「單一 SWOT」做表面診斷，而是用一組互相銜接的顧問工具，把大江的成長議題轉成可決策、可分工、可追蹤的管理系統。</p>
+        </div>
+
+        <div class="model-tabs" role="tablist" aria-label="顧問模型">
+          <button class="tab-btn active" data-tab="m1">策略規劃</button>
+          <button class="tab-btn" data-tab="m2">市場調研</button>
+          <button class="tab-btn" data-tab="m3">商業模式</button>
+          <button class="tab-btn" data-tab="m4">文化評估</button>
+          <button class="tab-btn" data-tab="m5">變革平台</button>
+          <button class="tab-btn" data-tab="m6">工作坊／德爾菲</button>
+        </div>
+
+        <div class="tab-panel active" id="m1">
+          <div class="model-card">
+            <div class="model-left"><h3>策略規劃＋策略實施＋年度活動循環</h3><p>適合處理「策略已經清楚，但跨部門落地不足」的情境。</p></div>
+            <div class="model-right">
+              <div class="mini"><b>為何適合大江</b><p>大江 2026 主軸牽涉 AI、銷售、研發、供應鏈、City Factory 與人才，不是單一部門專案。</p></div>
+              <div class="mini"><b>顧問用法</b><p>建立 2026–2028 全球高價值產品成長地圖，拆成五條戰線：產品組合、區域市場、AI 中台、全球交付、人才能力。</p></div>
+              <div class="mini"><b>交付成果</b><p>一張 Strategy Deployment Map、一套月度經營節奏、一份年度活動循環表。</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="m2">
+          <div class="model-card">
+            <div class="model-left"><h3>市場調研與分析工具</h3><p>先聽懂品牌客戶，而不是只聽見內部研發與製造語言。</p></div>
+            <div class="model-right">
+              <div class="mini"><b>為何適合大江</b><p>大江服務的是 B2B 品牌客戶；客戶在意的是上市速度、功效證據、法規風險、穩定供應與差異化故事。</p></div>
+              <div class="mini"><b>顧問用法</b><p>針對北美、歐洲、日本、中國、東南亞進行 Voice of Customer、Lost Deal Review、競品拆解與通路趨勢追蹤。</p></div>
+              <div class="mini"><b>交付成果</b><p>區域市場機會雷達、客戶痛點地圖、十大高潛力產品機會清單。</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="m3">
+          <div class="model-card">
+            <div class="model-left"><h3>商業模式規劃</h3><p>把 CDMO 從「接案代工」推進到「平台式共同開發」。</p></div>
+            <div class="model-right">
+              <div class="mini"><b>為何適合大江</b><p>大江已具備研發、製程、製造與永續能力，下一步應提高與大型品牌客戶的綁定深度。</p></div>
+              <div class="mini"><b>顧問用法</b><p>設計 Key Account Co-development 模式：共同開發、共同驗證、共同市場回饋，必要時設計收益分潤或長約。</p></div>
+              <div class="mini"><b>交付成果</b><p>CDMO+ 商業模式畫布、策略客戶分層、共同開發合約原則。</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="m4">
+          <div class="model-card">
+            <div class="model-left"><h3>企業文化評估＋文化諮詢模型</h3><p>把 Spark 從品牌語言轉成管理行為。</p></div>
+            <div class="model-right">
+              <div class="mini"><b>為何適合大江</b><p>大江重塑品牌，強調創意、行動與驚喜；但全球化與製造法規環境同時要求紀律、證據與合規。</p></div>
+              <div class="mini"><b>顧問用法</b><p>盤點現況文化與期望文化差距，將 Spark 轉成四項行為：科學證據、快速協作、客戶導向、合規創新。</p></div>
+              <div class="mini"><b>交付成果</b><p>文化差距診斷、主管行為標準、績效與獎酬連動建議。</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="m5">
+          <div class="model-card">
+            <div class="model-left"><h3>變革平台與持續改善</h3><p>所有轉型都需要一個能運作的治理架構。</p></div>
+            <div class="model-right">
+              <div class="mini"><b>為何適合大江</b><p>AI、全球交付、City Factory、產品平台化都會改變流程、權責與利益分配。</p></div>
+              <div class="mini"><b>顧問用法</b><p>設三個變革平台：AI 商業化平台、全球產品上市平台、City Factory 啟動平台。</p></div>
+              <div class="mini"><b>交付成果</b><p>Sponsor／Owner／KPI／節奏會議／風險升級機制。</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="m6">
+          <div class="model-card">
+            <div class="model-left"><h3>焦點小組、德爾菲法與工作坊</h3><p>重大產品與市場決策不能只靠單一高層直覺。</p></div>
+            <div class="model-right">
+              <div class="mini"><b>為何適合大江</b><p>長壽經濟、GLP-1 支援、液態營養、PDRN／再生醫美等議題涉及研發、法規、業務與製造。</p></div>
+              <div class="mini"><b>顧問用法</b><p>用德爾菲法蒐集內外部專家意見，再用跨部門工作坊形成優先順序與試點設計。</p></div>
+              <div class="mini"><b>交付成果</b><p>專家共識報告、產品機會排序、90 天 MVP 試點計畫。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="wrap">
+        <div class="section-title">
+          <div><div class="kicker">03 / Portfolio Logic</div><h2>高價值產品投資組合</h2></div>
+          <p>「高價值產品」不能只是一句口號，而要被轉成投資組合治理：市場吸引力、技術壁壘、法規可宣稱性、商業化速度。</p>
+        </div>
+        <div class="card">
+          <div class="matrix" aria-label="產品投資組合矩陣">
+            <div></div>
+            <div class="axis">競爭力低</div>
+            <div class="axis">競爭力高</div>
+            <div class="axis y">市場吸引力高</div>
+            <div class="quad"><strong>選擇性試點</strong><ul><li>新市場／新劑型探索</li><li>先用 MVP 驗證客戶需求</li><li>避免過早重資本投入</li></ul></div>
+            <div class="quad hot"><strong>核心成長引擎</strong><ul><li>doubleNUTRI® ZerO₂™ 液態營養</li><li>長壽經濟：血糖、血脂、關節</li><li>GLP-1 支援型營養產品</li><li>可量化、可驗證健康解決方案</li></ul></div>
+            <div class="axis y">市場吸引力低</div>
+            <div class="quad"><strong>退出或降權</strong><ul><li>毛利低、差異小產品</li><li>無法規宣稱優勢</li><li>難形成全球複製</li></ul></div>
+            <div class="quad"><strong>維持現金流</strong><ul><li>既有成熟品類</li><li>穩定客戶與工廠稼動</li><li>嚴控成本與客戶集中度</li></ul></div>
+          </div>
+          <p class="note">顧問判斷：大江應將資源優先放在「高吸引力 × 高競爭力」象限，並為每項產品配置臨床證據、法規路徑、Key Account 名單、區域上市節奏與毛利目標。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="recommendations">
+      <div class="wrap">
+        <div class="section-title">
+          <div><div class="kicker">04 / Recommendations</div><h2>五項顧問建議</h2></div>
+          <p>這些建議的共同目標，是把「AI 賦能全球銷售高價值產品」從戰略敘事，轉為可衡量、可複製、可問責的經營系統。</p>
+        </div>
+        <div class="accordion">
+          <details open>
+            <summary>1. 建立高價值產品投資組合管理</summary>
+            <p>以市場吸引力、技術壁壘、法規可宣稱性、商業化速度四項指標評分，對 doubleNUTRI® ZerO₂™、GLP-1 支援、PDRN／再生醫美、關節保健、血糖血脂管理等產品線排序。該加碼的產品配套證據、法規、客戶與上市節奏；缺乏放大性的產品降權。</p>
+          </details>
+          <details>
+            <summary>2. 把 AI 從效率工具升級為全球銷售引擎</summary>
+            <p>建立商業閉環：客戶需求輸入 → 法規限制 → 配方建議 → 成本試算 → 製程可行性 → ESG 數據 → 報價 → 上市素材 → 售後追蹤。AI 不只是自動化，而是讓全球業務、研發與供應鏈共用同一套決策資料。</p>
+          </details>
+          <details>
+            <summary>3. 重建全球 Key Account 作戰模式</summary>
+            <p>針對大型國際客戶設立 Global Strategic Account Squad，由業務、研發、法規、製造、供應鏈、財務、人資共同組成。目的不是多開會，而是縮短從客戶需求到量產交付的週期。</p>
+          </details>
+          <details>
+            <summary>4. 用 City Factory 解決交付速度與地緣政治風險</summary>
+            <p>City Factory 不應只是海外建廠，而應被設計為三種任務：縮短交期、降低關稅與地緣政治風險、貼近大型品牌客戶做小量試產與快速放大。這同時牽動組織設計與權責下放。</p>
+          </details>
+          <details>
+            <summary>5. 把 ESG 從揭露能力轉成商業差異化</summary>
+            <p>對歐美大型品牌而言，低碳、再生能源、水資源、可回收包材、供應鏈合規不只是形象，而是進入供應鏈的基本門檻。大江應為高價值產品建立 ESG 證據包，直接納入 B2B 銷售素材。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="hr">
+      <div class="wrap">
+        <div class="section-title">
+          <div><div class="kicker">05 / CHRO Angle</div><h2>人資總監切入點</h2></div>
+          <p>若以人資總監角度面向董事長，重點不應停在招募與制度，而要談「全球化＋AI 化＋高價值產品化」所需的組織能力重建。</p>
+        </div>
+        <div class="quote">大江下一階段的瓶頸，不是單一人才招募，而是 <b>全球化、AI 化、高價值產品化</b> 所需的組織能力重建。</div>
+        <div class="grid-3" style="margin-top:18px">
+          <article class="card"><div class="tag">人才盤點</div><h3>Global Talent Map</h3><p>釐清未來三年戰略缺口：國際業務、法規、AI 產品化、數據中台、自動化製造、供應鏈、臨床與功效驗證。</p></article>
+          <article class="card"><div class="tag blue">薪酬激勵</div><h3>AI 人均產值連動</h3><p>若公司期待 AI 提升人均產值，就必須讓利潤合理反映於薪酬與激勵，降低員工對 AI 的防衛心態。</p></article>
+          <article class="card"><div class="tag green">HRBP 升級</div><h3>策略型 HRBP</h3><p>每個 Global Account、City Factory、核心產品平台，都應配置對應 HRBP，處理人才配置、激勵、跨國協作與接班梯隊。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="wrap">
+        <div class="section-title">
+          <div><div class="kicker">06 / Roadmap</div><h2>90 天到 12 個月落地路線</h2></div>
+          <p>顧問建議必須能被拆成節奏。以下是可向董事長提出的低風險切入方式。</p>
+        </div>
+        <div class="roadmap">
+          <div class="phase"><div class="phase-time">0–30 天</div><div><h3>診斷與聚焦</h3><p>完成高價值產品初步矩陣、五大區域市場資料盤點、十大策略客戶清單、AI 現有應用盤點、關鍵職能缺口清單。</p></div></div>
+          <div class="phase"><div class="phase-time">31–60 天</div><div><h3>工作坊與共識</h3><p>召開跨部門策略工作坊，確認三個優先產品平台、一個 AI 商業化試點、一個 Global Account Squad 與一個 City Factory 組織設計議題。</p></div></div>
+          <div class="phase"><div class="phase-time">61–90 天</div><div><h3>試點與 KPI</h3><p>啟動 MVP：一個產品、一個市場、一個大型客戶、一套 AI 輔助流程。KPI 包含報價週期、開發週期、毛利率、客戶回覆速度、跨部門決策時間。</p></div></div>
+          <div class="phase"><div class="phase-time">3–12 個月</div><div><h3>制度化與複製</h3><p>將試點結果複製到其他產品與市場，納入年度活動循環、主管績效、人才盤點、激勵制度與全球營運治理。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="wrap">
+        <div class="section-title">
+          <div><div class="kicker">07 / Evidence</div><h2>資料來源與核實層級</h2></div>
+          <p>本頁以附件與公開資料作為主要依據；影片未提供可搜尋逐字稿，因此僅作背景參考。</p>
+        </div>
+        <table>
+          <thead><tr><th>來源類型</th><th>使用方式</th><th>核實層級</th></tr></thead>
+          <tbody>
+            <tr><td>附件：《管理顧問基礎養成術》</td><td>萃取策略規劃、市場調研、商業模式、企業文化、變革平台、工作坊等顧問工具。</td><td>高：原始附件</td></tr>
+            <tr><td>附件：大江生醫 2025 年報</td><td>使用 2025 財務數字、2026 經營方針、City Factory、AI 賦能、人員數與產品結構等資料。</td><td>高：公司年報</td></tr>
+            <tr><td>附件：2024 大江生醫永續報告書</td><td>使用 Spark 品牌精神、CDMO+、RE100、EP100、SBTi、AWS、永續治理與 AI 應用相關資訊。</td><td>高：公司永續報告</td></tr>
+            <tr><td>附件：2025 年大江生醫股東會影片</td><td>僅作背景參考，不將未能逐字核實內容列為主要證據。</td><td>中低：無逐字稿</td></tr>
+            <tr><td>公開網路資料</td><td>補充核實大江官網、公開新聞與市場資訊。</td><td>中高：視來源而定</td></tr>
+          </tbody>
+        </table>
+        <div class="source-list" style="margin-top:18px">
+          <div class="source"><b>大江生醫官方網站</b><a href="https://www.tci-bio.com/" target="_blank" rel="noopener">https://www.tci-bio.com/</a></div>
+          <div class="source"><b>大江生醫 2024 永續報告書公開檔</b><a href="https://www.tci-bio.com/wp-content/uploads/2025/08/2024-%E6%B0%B8%E7%BA%8C%E5%A0%B1%E5%91%8A%E6%9B%B8_TC_250827-compressed-S.pdf" target="_blank" rel="noopener">https://www.tci-bio.com/wp-content/uploads/2025/08/2024-永續報告書_TC_250827-compressed-S.pdf</a></div>
+          <div class="source"><b>doubleNUTRI® ZerO₂™ 相關官方新聞</b><a href="https://www.tci-bio.com/zh-hant/news/tci-debuts-doublenutri-zero%E2%82%82-at-vitafoods-2026-revolutionizing-the-53b-liquid-nutrition-market-with-730-day-potency-guarantee/" target="_blank" rel="noopener">https://www.tci-bio.com/zh-hant/news/tci-debuts-doublenutri-zero₂-at-vitafoods-2026-revolutionizing-the-53b-liquid-nutrition-market-with-730-day-potency-guarantee/</a></div>
+          <div class="source"><b>Yahoo 股市公開營收新聞</b><a href="https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E5%A4%A7%E6%B1%9F-2026%E5%B9%B45%E6%9C%88%E5%90%88%E4%BD%B5%E7%87%9F%E6%94%B65-05%E5%84%84%E5%85%83-%E5%B9%B4%E5%A2%9E-092326725.html" target="_blank" rel="noopener">https://tw.stock.yahoo.com/news/公告-大江-2026年5月合併營收5-05億元-年增-092326725.html</a></div>
+          <div class="source"><b>公開資訊觀測站</b><a href="https://mops.twse.com.tw/" target="_blank" rel="noopener">https://mops.twse.com.tw/</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="floating-btns" aria-label="快捷功能">
+    <button class="float-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top</button>
+    <button class="float-btn print" onclick="window.print()">Print</button>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">製作目的：顧問提案、面談準備與高階經營討論。版本：2026-06-26。</div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    tabs.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        tabs.forEach(b=>b.classList.remove('active'));
+        panels.forEach(p=>p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    const navLinks = document.querySelectorAll('.nav-inner a');
+    const sections = Array.from(navLinks).map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          navLinks.forEach(a=>a.classList.remove('active'));
+          const link = document.querySelector('.nav-inner a[href="#'+ entry.target.id +'"]');
+          if(link) link.classList.add('active');
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    sections.forEach(s=>observer.observe(s));
+  </script>
+</body>
+</html>
